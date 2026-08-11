@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GTA 5 RP Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1e1e1e;
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .calculator {
+            background: #2b2b2b;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 30px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #result {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h1>💰 GTA 5 RP</h1>
+    <h2>Калькулятор заработка</h2>
+
+    <input id="money" type="number" placeholder="Сколько получаешь $">
+
+    <input id="time" type="number" placeholder="За сколько минут">
+
+    <input id="wantedTime" type="number" placeholder="Посчитать за сколько минут">
+
+    <br>
+
+    <button onclick="calculate()">🧮 Посчитать</button>
+
+    <h2 id="result"></h2>
+
+</div>
+
+<script>
+function calculate() {
+    let money = Number(document.getElementById("money").value);
+    let time = Number(document.getElementById("time").value);
+    let wantedTime = Number(document.getElementById("wantedTime").value);
+
+    if (money <= 0 || time <= 0 || wantedTime <= 0) {
+        document.getElementById("result").textContent =
+            "❌ Заполни все поля!";
+        return;
+    }
+
+    let result = (money / time) * wantedTime;
+
+    document.getElementById("result").textContent =
+        "💵 Ты заработаешь: " + result.toFixed(0) + "$";
+}
+</script>
+
+</body>
+</html>
